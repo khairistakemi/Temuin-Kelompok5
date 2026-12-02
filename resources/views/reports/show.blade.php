@@ -7,7 +7,7 @@
     <a href="{{ url('/') }}" class="btn btn-secondary btn-sm">Kembali</a>
 </div>
 
-<div class="card">
+<div class="card mb-4">
     <div class="card-body">
         @if ($report->image_url)
             <div class="mb-3">
@@ -31,4 +31,29 @@
         <p class="mb-0"><strong>Pemilik Laporan:</strong> {{ $report->user->name }}</p>
     </div>
 </div>
+
+@auth
+    @if ($report->user_id !== auth()->id() && $report->status === 'active')
+        <div class="card">
+            <div class="card-header">Ajukan Klaim</div>
+            <div class="card-body">
+                @if ($alreadyClaimed)
+                    <p class="mb-0">Anda sudah mengajukan klaim untuk barang ini.</p>
+                @else
+                    <form action="{{ route('claims.store', $report) }}" method="POST">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label">Bukti / Ciri-ciri Barang</label>
+                            <textarea name="evidence" rows="3" class="form-control">{{ old('evidence') }}</textarea>
+                            @error('evidence')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim Klaim</button>
+                    </form>
+                @endif
+            </div>
+        </div>
+    @endif
+@endauth
 @endsection

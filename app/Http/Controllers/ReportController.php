@@ -10,6 +10,13 @@ class ReportController extends Controller
     {
         $report->load(['category', 'user']);
 
-        return view('reports.show', compact('report'));
+        $alreadyClaimed = false;
+        if (auth()->check()) {
+            $alreadyClaimed = $report->claims()
+                ->where('user_id', auth()->id())
+                ->exists();
+        }
+
+        return view('reports.show', compact('report',  'alreadyClaimed'));
     }
 }
