@@ -17,6 +17,7 @@
                     <th>Bukti / Ciri-ciri</th>
                     <th>Status</th>
                     <th>Waktu</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -39,6 +40,22 @@
                             @endif
                         </td>
                         <td>{{ $claim->created_at->format('d/m/Y H:i') }}</td>
+                        <td>
+                            @if ($claim->status === 'pending')
+                                <form action="{{ route('claims.approve', $claim) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn btn-success btn-sm">Setujui</button>
+                                </form>
+                                <form action="{{ route('claims.reject', $claim) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn btn-danger btn-sm">Tolak</button>
+                                </form>
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
