@@ -35,6 +35,28 @@ class ClaimController extends Controller
             'status'    => 'pending',
         ]);
 
-        return back()->with('success', 'Klaim berhasil dikirim.');
+        return redirect()->route('claims.mine')->with('success', 'Klaim berhasil dikirim.');
+    }
+
+    public function incoming()
+    {
+        $claims = Claim::with(['report', 'user'])
+        ->wherehas('report',function ($query) {
+            $query->where('user_id', auth()->id());
+        })
+        ->latest()
+        ->get();
+
+        return view('claims.incoming', compact('claims'));
+    }
+
+    public function mine()
+    {
+        $claims = Claim::with(['report.user'])
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
+        return view('claims.mine', compact('claims'));
     }
 }

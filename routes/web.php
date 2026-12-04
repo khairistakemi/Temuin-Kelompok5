@@ -12,10 +12,10 @@ Route::get('/reports/{report}', [ReportController::class, 'show'])->name('report
 
 Route::middleware('auth')->group(function () {
     Route::post('/reports/{report}/claims', [ClaimController::class, 'store'])->name('claims.store');
+    Route::get('/claims/incoming', [ClaimController::class, 'incoming'])->name('claims.incoming');
+    Route::get('/claims/mine', [ClaimController::class, 'mine'])->name('claims.mine');
 });
 
-
 use App\Http\Controllers\HomeController;
-
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
