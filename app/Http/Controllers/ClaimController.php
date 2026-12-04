@@ -35,6 +35,66 @@ class ClaimController extends Controller
             'status'    => 'pending',
         ]);
 
-        return back()->with('success', 'Klaim berhasil dikirim.');
+        return redirect()->route('claims.mine')->with('success', 'Klaim berhasil dikirim.');
     }
+
+    public function incoming()
+    {
+        $claims = Claim::with(['report', 'user'])
+        ->wherehas('report',function ($query) {
+            $query->where('user_id', auth()->id());
+        })
+        ->latest()
+        ->get();
+
+        return view('claims.incoming', compact('claims'));
+    }
+
+    public function mine()
+    {
+        $claims = Claim::with(['report.user'])
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
+        return view('claims.mine', compact('claims'));
+    }
+
+        public function approve(Claim $claim)
+    {
+        $report = $claim->report;
+
+        abort_if($report->user_id !== auth()->id(), 403);
+
+        if ($report->status !== 'active' || $claim->status !== 'pending') {
+            return back()->with('error', 'Klaim ini sudah diproses.');
+        }
+
+        $claim->update(['status' => 'approved']);
+
+        $report->update(['status' => 'completed']);
+
+        Claim::where('report_id', $report->id)
+            ->where('id', '!=', $claim->id)
+            ->where('status', 'pending')
+            ->update(['status' => 'rejected']);
+
+        return back()->with('success', 'Klaim disetujui dan status laporan diubah menjadi selesai.');
+    }
+
+    public function reject(Claim $claim)
+    {
+        $report = $claim->report;
+
+        abort_if($report->user_id !== auth()->id(), 403);
+
+        if ($claim->status !== 'pending') {
+            return back()->with('error', 'Klaim ini sudah diproses.');
+        }
+
+        $claim->update(['status' => 'rejected']);
+
+        return back()->with('success', 'Klaim ditolak.');
+    }
+
 }
