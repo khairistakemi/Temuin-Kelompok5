@@ -1,16 +1,12 @@
 <?php
 
 use App\Http\Controllers\ClaimController;
-use App\Http\Controllers\ReportController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
- 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+use App\Http\Controllers\ReportController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/reports/{report}', [ReportController::class, 'show'])->name('reports.show');
 
@@ -22,3 +18,4 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('dashboard',[DashboardController::class,'index']); 
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
