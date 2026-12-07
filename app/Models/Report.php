@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
@@ -15,14 +16,23 @@ class Report extends Model
     public const STATUS_ACTIVE = 'active';
     public const STATUS_COMPLETED = 'completed';
 
+    protected $table = 'reports';
+
+    protected $primaryKey = 'id';
+
+    public $timestamps = true;
+
     protected $fillable = [
         'user_id', 'category_id', 'type', 'title', 'description',
         'location', 'date', 'image', 'status',
     ];
 
-    protected $casts = [
-        'date' => 'date',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+        ];
+    }
 
     public function user(): BelongsTo
     {
@@ -37,6 +47,13 @@ class Report extends Model
     public function claims(): HasMany
     {
         return $this->hasMany(Claim::class);
+    }
+
+    public function claimers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'claims')
+            ->withPivot(['evidence', 'status'])
+            ->withTimestamps();
     }
 
     // Pemakaian: Report::active()->get()

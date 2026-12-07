@@ -11,7 +11,21 @@ class Claim extends Model
     public const STATUS_APPROVED = 'approved';
     public const STATUS_REJECTED = 'rejected';
 
+    protected $table = 'claims';
+
+    protected $primaryKey = 'id';
+
+    public $timestamps = true;
+
     protected $fillable = ['report_id', 'user_id', 'evidence', 'status'];
+
+    protected function casts(): array
+    {
+        return [
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
+    }
 
     public function report(): BelongsTo
     {
