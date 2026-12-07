@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+require __DIR__.'/reports.php';
+
 Route::get('/reports/{report}', [ReportController::class, 'show'])->name('reports.show');
 
 Route::middleware('auth')->group(function () {
@@ -18,6 +20,4 @@ Route::middleware('auth')->group(function () {
     Route::patch('/claims/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
 });
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('dashboard',[DashboardController::class,'index']); 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
