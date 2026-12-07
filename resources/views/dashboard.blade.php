@@ -8,47 +8,47 @@
         <h2 class="fw-bold mb-1">Dashboard</h2>
         <p class="text-muted mb-0">Ringkasan laporan barang hilang, ditemukan, dan klaim masuk.</p>
     </div>
-    <a href="{{ url('/') }}" class="btn btn-secondary btn-sm">Kembali</a>
+    <a href="{{ route('home') }}" class="btn btn-outline-secondary btn-sm">Kembali</a>
 </div>
 
 {{-- Ringkasan Statistik --}}
 <div class="row g-3 mb-4">
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card h-100 shadow-sm">
+        <div class="card card-modern h-100">
             <div class="card-body">
                 <p class="text-muted small fw-semibold mb-1">Total Laporan</p>
-                <h3 class="fw-bold mb-1">0</h3>
+                <h3 class="fw-bold mb-1">{{ $totalReports }}</h3>
                 <p class="text-muted small mb-0">Semua laporan Anda</p>
             </div>
         </div>
     </div>
 
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card h-100 shadow-sm">
+        <div class="card card-modern h-100">
             <div class="card-body">
                 <p class="text-muted small fw-semibold mb-1">Laporan Aktif</p>
-                <h3 class="fw-bold mb-1">0</h3>
-                <span class="badge bg-success">Aktif</span>
+                <h3 class="fw-bold mb-1">{{ $activeReports }}</h3>
+                <p class="text-muted small mb-0">Sedang ditayangkan</p>
             </div>
         </div>
     </div>
 
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card h-100 shadow-sm">
+        <div class="card card-modern h-100">
             <div class="card-body">
                 <p class="text-muted small fw-semibold mb-1">Laporan Selesai</p>
-                <h3 class="fw-bold mb-1">0</h3>
-                <span class="badge bg-secondary">Selesai</span>
+                <h3 class="fw-bold mb-1">{{ $completedReports }}</h3>
+                <p class="text-muted small mb-0">Sudah diselesaikan</p>
             </div>
         </div>
     </div>
 
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card h-100 shadow-sm">
+        <div class="card card-modern h-100">
             <div class="card-body">
                 <p class="text-muted small fw-semibold mb-1">Klaim Masuk</p>
-                <h3 class="fw-bold mb-1">0</h3>
-                <span class="badge bg-primary">Menunggu</span>
+                <h3 class="fw-bold mb-1">{{ $incomingClaimsCount }}</h3>
+                <p class="text-muted small mb-0">Menunggu ditinjau</p>
             </div>
         </div>
     </div>
@@ -57,26 +57,65 @@
 {{-- Konten Utama Dashboard --}}
 <div class="row g-4">
     <div class="col-12 col-lg-8">
-        <div class="card h-100 shadow-sm">
-            <div class="card-header fw-semibold">Riwayat Laporan</div>
-            <div class="card-body">
+        <div class="card card-modern h-100">
+            <div class="card-header bg-white border-bottom py-3 fw-semibold">Riwayat Laporan</div>
+            <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
-                        <thead>
+                        <thead class="table-light">
                             <tr>
-                                <th>Barang</th>
+                                <th class="ps-3">Barang</th>
                                 <th>Jenis</th>
                                 <th>Lokasi</th>
                                 <th>Status</th>
-                                <th class="text-end">Aksi</th>
+                                <th class="text-end pe-3">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td colspan="5" class="text-center text-muted py-4 border-0">
-                                    Belum ada riwayat laporan.
-                                </td>
-                            </tr>
+                            @forelse ($reports as $report)
+                                <tr>
+                                    <td class="ps-3">
+                                        <a href="{{ route('reports.show', $report) }}" class="fw-semibold text-dark text-decoration-none">
+                                            {{ $report->title }}
+                                        </a>
+                                        <div class="text-muted small">{{ $report->category->name ?? 'Umum' }}</div>
+                                    </td>
+                                    <td>
+                                        <span class="small fw-semibold {{ $report->type === 'lost' ? 'text-danger' : 'text-success' }}">
+                                            {{ $report->type === 'lost' ? 'Hilang' : 'Ditemukan' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div>{{ $report->location }}</div>
+                                        <div class="text-muted small">{{ $report->date->format('d/m/Y') }}</div>
+                                    </td>
+                                    <td>
+                                        @if ($report->status === 'active')
+                                            <span class="small fw-semibold text-success">Aktif</span>
+                                        @else
+                                            <span class="small text-muted">Selesai</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-end text-nowrap pe-3">
+                                        @if ($report->status === 'active')
+                                            <form action="{{ route('dashboard.reports.complete', $report) }}" method="POST" class="d-inline"
+                                                  onsubmit="return confirm('Tandai laporan ini sebagai selesai?');">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="btn btn-sm btn-outline-success">Tandai Selesai</button>
+                                            </form>
+                                        @else
+                                            <span class="text-muted small">-</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4 border-0">
+                                        Belum ada riwayat laporan.
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -85,12 +124,42 @@
     </div>
 
     <div class="col-12 col-lg-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-header fw-semibold">Notifikasi Klaim Masuk</div>
-            <div class="card-body">
-                <div class="alert alert-light border text-center py-4 mb-0">
-                    <p class="mb-0 text-muted">Belum ada klaim masuk saat ini.</p>
-                </div>
+        <div class="card card-modern h-100">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Notifikasi Klaim Masuk</span>
+                @if ($incomingClaims->isNotEmpty() && Route::has('claims.incoming'))
+                    <a href="{{ route('claims.incoming') }}" class="small text-decoration-none">Lihat semua</a>
+                @endif
+            </div>
+            <div class="card-body p-0">
+                @if ($incomingClaims->isEmpty())
+                    <p class="text-muted text-center py-4 mb-0">Belum ada klaim masuk saat ini.</p>
+                @else
+                    <div class="list-group list-group-flush">
+                        @foreach ($incomingClaims as $claim)
+                            <div class="list-group-item px-3 py-3">
+                                <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                                    <strong class="small">{{ $claim->user->name }}</strong>
+                                    <small class="text-muted">{{ $claim->created_at->diffForHumans() }}</small>
+                                </div>
+                                <p class="small mb-1">
+                                    Mengklaim
+                                    <a href="{{ route('reports.show', $claim->report) }}" class="fw-semibold text-dark text-decoration-none">
+                                        {{ $claim->report->title }}
+                                    </a>
+                                </p>
+                                <p class="text-muted small mb-2">
+                                    {{ \Illuminate\Support\Str::limit($claim->evidence, 70) }}
+                                </p>
+                                @if (Route::has('claims.incoming'))
+                                    <a href="{{ route('claims.incoming') }}" class="small fw-semibold text-decoration-none">
+                                        Tinjau Klaim &rarr;
+                                    </a>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
     </div>
