@@ -28,7 +28,6 @@
             <div class="card-body">
                 <p class="text-muted small fw-semibold mb-1">Laporan Aktif</p>
                 <h3 class="fw-bold mb-1">{{ $activeReports }}</h3>
-                <p class="text-muted small mb-0">Sedang ditayangkan</p>
             </div>
         </div>
     </div>
@@ -38,7 +37,6 @@
             <div class="card-body">
                 <p class="text-muted small fw-semibold mb-1">Laporan Selesai</p>
                 <h3 class="fw-bold mb-1">{{ $completedReports }}</h3>
-                <p class="text-muted small mb-0">Sudah diselesaikan</p>
             </div>
         </div>
     </div>
@@ -48,7 +46,6 @@
             <div class="card-body">
                 <p class="text-muted small fw-semibold mb-1">Klaim Masuk</p>
                 <h3 class="fw-bold mb-1">{{ $incomingClaimsCount }}</h3>
-                <p class="text-muted small mb-0">Menunggu ditinjau</p>
             </div>
         </div>
     </div>
