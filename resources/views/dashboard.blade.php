@@ -3,7 +3,7 @@
 @section('title', 'Dashboard - Temuin')
 
 @section('content')
-<div class="pb-3 mb-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+<div class="pb-3 mb-4 border-bottom border-dark-subtle d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
         <h2 class="fw-bold mb-1">Dashboard</h2>
         <p class="text-muted mb-0">Ringkasan laporan barang hilang, ditemukan, dan klaim masuk.</p>
@@ -14,9 +14,9 @@
 {{-- Ringkasan Statistik --}}
 <div class="row g-3 mb-4">
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card card-modern h-100">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
             <div class="card-body">
-                <p class="text-muted small fw-semibold mb-1">Total Laporan</p>
+                <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Total Laporan</p>
                 <h3 class="fw-bold mb-1">{{ $totalReports }}</h3>
                 <p class="text-muted small mb-0">Semua laporan Anda</p>
             </div>
@@ -24,40 +24,40 @@
     </div>
 
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card card-modern h-100">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
             <div class="card-body">
-                <p class="text-muted small fw-semibold mb-1">Laporan Aktif</p>
+                <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Laporan Aktif</p>
                 <h3 class="fw-bold mb-1">{{ $activeReports }}</h3>
             </div>
         </div>
     </div>
 
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card card-modern h-100">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
             <div class="card-body">
-                <p class="text-muted small fw-semibold mb-1">Laporan Selesai</p>
+                <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Laporan Selesai</p>
                 <h3 class="fw-bold mb-1">{{ $completedReports }}</h3>
             </div>
         </div>
     </div>
 
     <div class="col-12 col-sm-6 col-lg-3">
-        <div class="card card-modern h-100">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
             <div class="card-body">
-                <p class="text-muted small fw-semibold mb-1">Klaim Masuk</p>
+                <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Klaim Masuk</p>
                 <h3 class="fw-bold mb-1">{{ $incomingClaimsCount }}</h3>
             </div>
         </div>
     </div>
 </div>
 
-<hr class="my-4 border-secondary-subtle">
+<hr class="my-4 border-dark-subtle">
 
 {{-- Konten Utama Dashboard --}}
 <div class="row g-4">
     <div class="col-12 col-lg-8">
-        <div class="card card-modern h-100">
-            <div class="card-header bg-white border-bottom py-3 fw-semibold">Riwayat Laporan</div>
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
+            <div class="card-header bg-white border-bottom border-secondary-subtle py-3 fw-semibold">Riwayat Laporan</div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
@@ -123,8 +123,8 @@
     </div>
 
     <div class="col-12 col-lg-4">
-        <div class="card card-modern h-100">
-            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
+            <div class="card-header bg-white border-bottom border-secondary-subtle py-3 d-flex justify-content-between align-items-center">
                 <span class="fw-semibold">Notifikasi Klaim Masuk</span>
                 @if ($incomingClaims->isNotEmpty() && Route::has('claims.incoming'))
                     <a href="{{ route('claims.incoming') }}" class="small text-decoration-none">Lihat semua</a>
