@@ -23,7 +23,11 @@ Route::middleware('auth')->group(function () {
     Route::patch('/claims/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
 });
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::patch('/dashboard/reports/{report}/complete', [DashboardController::class, 'complete'])
+        ->name('dashboard.reports.complete');
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
