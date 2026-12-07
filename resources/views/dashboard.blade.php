@@ -3,7 +3,7 @@
 @section('title', 'Dashboard - Temuin')
 
 @section('content')
-<div class="mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+<div class="pb-3 mb-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
         <h2 class="fw-bold mb-1">Dashboard</h2>
         <p class="text-muted mb-0">Ringkasan laporan barang hilang, ditemukan, dan klaim masuk.</p>
@@ -51,6 +51,8 @@
     </div>
 </div>
 
+<hr class="my-4 border-secondary-subtle">
+
 {{-- Konten Utama Dashboard --}}
 <div class="row g-4">
     <div class="col-12 col-lg-8">
@@ -58,7 +60,7 @@
             <div class="card-header bg-white border-bottom py-3 fw-semibold">Riwayat Laporan</div>
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table align-middle mb-0">
+                    <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th class="ps-3">Barang</th>
@@ -68,7 +70,7 @@
                                 <th class="text-end pe-3">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="table-group-divider">
                             @forelse ($reports as $report)
                                 <tr>
                                     <td class="ps-3">
