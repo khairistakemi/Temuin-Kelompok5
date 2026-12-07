@@ -18,7 +18,7 @@ class LoginRequest extends FormRequest
                 'required',
                 'email',
                 // hanya email UPNVJ (termasuk subdomain seperti mahasiswa.upnvj.ac.id)
-                'regex:/@([a-z0-9-]+\.)*upnvj\.ac\.id$/i',
+                'regex:/@(mahasiswa\.)?upnvj\.ac\.id$/i',
             ],
             'password' => ['required'],
         ];
