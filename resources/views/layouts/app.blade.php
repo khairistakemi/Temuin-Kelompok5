@@ -10,121 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <style>
-        :root {
-            --upnvj-green: #191970;
-            --upnvj-green-dark: #191970;
-            --upnvj-gold: #fefbd8;
-            --temuin-bg: #f1f5f9;
-            --temuin-border: #e2e8f0;
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            background-color: var(--temuin-bg);
-            color: #0f172a;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        .navbar-upnvj {
-            background-color: var(--upnvj-green);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        }
-        .navbar-upnvj .nav-link {
-            color: rgba(255, 255, 255, 0.88);
-            font-weight: 500;
-            font-size: 0.92rem;
-            white-space: nowrap;
-            border-radius: 0.5rem;
-            padding: 0.45rem 0.8rem !important;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .navbar-upnvj .nav-link:hover,
-        .navbar-upnvj .nav-link.active {
-            color: #fff;
-            background-color: rgba(255, 255, 255, 0.14);
-        }
-        .brand-mark {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fde047;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-        }
-        .card-modern {
-            border: 1px solid var(--temuin-border);
-            border-radius: 0.85rem;
-            background: #fff;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-        }
-        .card-accent-top {
-            position: relative;
-            overflow: hidden;
-        }
-        .card-accent-top::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--upnvj-green) 0%, var(--upnvj-gold) 100%);
-        }
-        .card-hover {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.12);
-        }
-        .stat-icon-box {
-            width: 68px;
-            min-height: 82px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.75rem;
-            color: #fff;
-            flex-shrink: 0;
-        }
-        .btn {
-            border-radius: 0.55rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .form-control, .form-select {
-            border-radius: 0.55rem;
-            border-color: #cbd5e1;
-            padding: 0.55rem 0.85rem;
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: var(--upnvj-green);
-            box-shadow: 0 0 0 0.2rem rgba(13, 92, 59, 0.15);
-        }
-        .hero-banner {
-            background: linear-gradient(135deg, #09442b 0%, #0d5c3b 65%, #15803d 100%);
-            border-radius: 1rem;
-            color: #fff;
-            border-bottom: 4px solid var(--upnvj-gold);
-        }
-        .navbar-upnvj .btn-warning {
-            background-color: var(--upnvj-gold);
-            border-color: var(--upnvj-gold);
-            color: #0f172a;
-        }
-        .navbar-upnvj .btn-warning:hover {
-            background-color: #f5f0b8;
-            border-color: #f5f0b8;
-            color: #0f172a;
-        }
-        
-    </style>
+    <link href="{{ asset('css/temuin.css') }}" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark navbar-upnvj sticky-top py-2">
@@ -258,20 +144,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    document.addEventListener('click', function (e) {
-        const btn = e.target.closest('.toggle-password');
-        if (!btn) return;
-
-        const input = document.getElementById(btn.dataset.target);
-        const icon = btn.querySelector('i');
-        if (!input || !icon) return;
-
-        const isHidden = input.type === 'password';
-        input.type = isHidden ? 'text' : 'password';
-        icon.classList.toggle('bi-eye', !isHidden);
-        icon.classList.toggle('bi-eye-slash', isHidden);
-    });
-</script>
+<script src="{{ asset('js/temuin.js') }}"></script>
 </body>
 </html>
