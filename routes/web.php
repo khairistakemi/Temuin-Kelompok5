@@ -21,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/claims/mine', [ClaimController::class, 'mine'])->name('claims.mine');
     Route::patch('/claims/{claim}/approve', [ClaimController::class, 'approve'])->name('claims.approve');
     Route::patch('/claims/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
+    Route::delete('/reports/{report}/claims', [ClaimController::class, 'destroy'])->name('claims.destroy');
 });
 
 Route::middleware('auth')->group(function () {

@@ -38,7 +38,15 @@
             <div class="card-header">Ajukan Klaim</div>
             <div class="card-body">
                 @if ($alreadyClaimed)
-                    <p class="mb-0">Anda sudah mengajukan klaim untuk barang ini.</p>
+                    <p class="mb-2">Anda sudah mengajukan klaim untuk barang ini.</p>
+                    @if ($userClaim && $userClaim->isPending())
+                        <form action="{{ route('claims.destroy', $report) }}" method="POST"
+                              onsubmit="return confirm('Batalkan pengajuan klaim ini?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Batalkan Klaim</button>
+                        </form>
+                    @endif
                 @else
                     <form action="{{ route('claims.store', $report) }}" method="POST">
                         @csrf
