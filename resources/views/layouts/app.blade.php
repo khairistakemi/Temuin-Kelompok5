@@ -13,9 +13,9 @@
 
     <style>
         :root {
-            --upnvj-green: #0d5c3b;
-            --upnvj-green-dark: #09442b;
-            --upnvj-gold: #eab308;
+            --upnvj-green: #191970;
+            --upnvj-green-dark: #191970;
+            --upnvj-gold: #fefbd8;
             --temuin-bg: #f1f5f9;
             --temuin-border: #e2e8f0;
         }
@@ -113,6 +113,17 @@
             color: #fff;
             border-bottom: 4px solid var(--upnvj-gold);
         }
+        .navbar-upnvj .btn-warning {
+            background-color: var(--upnvj-gold);
+            border-color: var(--upnvj-gold);
+            color: #0f172a;
+        }
+        .navbar-upnvj .btn-warning:hover {
+            background-color: #f5f0b8;
+            border-color: #f5f0b8;
+            color: #0f172a;
+        }
+        
     </style>
 </head>
 <body>
