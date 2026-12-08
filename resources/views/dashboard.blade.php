@@ -126,7 +126,7 @@
         <div class="card card-modern border border-dark-subtle shadow-sm h-100">
             <div class="card-header bg-white border-bottom border-secondary-subtle py-3 d-flex justify-content-between align-items-center">
                 <span class="fw-semibold">Notifikasi Klaim Masuk</span>
-                @if ($incomingClaims->isNotEmpty() && Route::has('claims.incoming'))
+                @if ($incomingClaims->isNotEmpty() && \Illuminate\Support\Facades\Route::has('claims.incoming'))
                     <a href="{{ route('claims.incoming') }}" class="small text-decoration-none">Lihat semua</a>
                 @endif
             </div>
@@ -150,7 +150,7 @@
                                 <p class="text-muted small mb-2">
                                     {{ \Illuminate\Support\Str::limit($claim->evidence, 70) }}
                                 </p>
-                                @if (Route::has('claims.incoming'))
+                                @if (\Illuminate\Support\Facades\Route::has('claims.incoming'))
                                     <a href="{{ route('claims.incoming') }}" class="small fw-semibold text-decoration-none">
                                         Tinjau Klaim &rarr;
                                     </a>
