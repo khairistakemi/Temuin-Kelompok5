@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class ClaimController extends Controller
 {
-    public function store(Request $request, Report $report)
+        public function store(Request $request, Report $report)
     {
         abort_if($report->user_id === auth()->id(), 403);
 
@@ -28,11 +28,9 @@ class ClaimController extends Controller
             'evidence' => 'required|min:10',
         ]);
 
-        Claim::create([
-            'report_id' => $report->id,
-            'user_id'   => auth()->id(),
-            'evidence'  => $data['evidence'],
-            'status'    => 'pending',
+        auth()->user()->claimedReports()->attach($report->id, [
+            'evidence' => $data['evidence'],
+            'status'   => Claim::STATUS_PENDING,
         ]);
 
         return redirect()->route('claims.mine')->with('success', 'Klaim berhasil dikirim.');
@@ -95,6 +93,22 @@ class ClaimController extends Controller
         $claim->update(['status' => 'rejected']);
 
         return back()->with('success', 'Klaim ditolak.');
+    }
+
+     public function destroy(Report $report)
+    {
+        $pendingClaim = Claim::where('report_id', $report->id)
+            ->where('user_id', auth()->id())
+            ->where('status', Claim::STATUS_PENDING)
+            ->first();
+
+        if (! $pendingClaim) {
+            return back()->with('error', 'Klaim tidak dapat dibatalkan.');
+        }
+
+        auth()->user()->claimedReports()->detach($report->id);
+
+        return back()->with('success', 'Klaim berhasil dibatalkan.');
     }
 
 }
