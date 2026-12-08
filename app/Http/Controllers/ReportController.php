@@ -97,4 +97,11 @@ class ReportController extends Controller
 
         return view('reports.show', compact('report', 'alreadyClaimed', 'userClaim'));
     }
+
+    public function downloadImage(Report $report)
+    {
+        abort_if(!$report->image || !Storage::disk('public')->exists($report->image), 404);
+
+        return Storage::disk('public')->download($report->image);
+    }
 }

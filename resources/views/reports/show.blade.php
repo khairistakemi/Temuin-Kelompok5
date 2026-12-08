@@ -11,7 +11,10 @@
     <div class="card-body">
         @if ($report->image_url)
             <div class="mb-3">
-                <img src="{{ $report->image_url }}" alt="{{ $report->title }}" class="img-fluid rounded" style="max-height: 350px;">
+                <img src="{{ $report->image_url }}" alt="{{ $report->title }}" class="img-fluid rounded d-block" style="max-height: 350px;">
+		<a href="{{ route('reports.download', $report) }}" class="btn btn-outline-secondary btn-sm mt-2">
+                    <i class="bi bi-download me-1"></i>Unduh Gambar
+                </a>
             </div>
         @endif
 
