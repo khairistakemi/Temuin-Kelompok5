@@ -7,6 +7,7 @@ use App\Models\Report;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -61,13 +62,15 @@ class DashboardController extends Controller
             return back()->with('error', 'Laporan ini sudah selesai.');
         }
 
-        $report->update([
-            'status' => Report::STATUS_COMPLETED,
-        ]);
+        DB::transaction(function () use ($report) {
+            $report->update([
+                'status' => Report::STATUS_COMPLETED,
+            ]);
 
-        $report->claims()
-            ->where('status', Claim::STATUS_PENDING)
-            ->update(['status' => Claim::STATUS_REJECTED]);
+            $report->claims()
+                ->where('status', Claim::STATUS_PENDING)
+                ->update(['status' => Claim::STATUS_REJECTED]);
+        });
 
         return back()->with('success', 'Laporan berhasil ditandai selesai.');
     }
