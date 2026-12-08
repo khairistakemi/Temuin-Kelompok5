@@ -28,7 +28,14 @@
                                 {{ $claim->report->title }}
                             </a>
                         </td>
-                        <td>{{ $claim->report->user->name }}</td>
+                        <td>
+                            {{ $claim->report->user->name }}
+                            @if ($claim->status === 'approved')
+                                <div class="small text-muted">
+                                    HP: {{ $claim->report->user->phone ?? 'belum diisi' }}
+                                </div>
+                            @endif
+                        </td>
                         <td>{{ $claim->evidence }}</td>
                         <td>
                             @if ($claim->status === 'pending')
