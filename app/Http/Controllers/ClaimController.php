@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Claim;
 use App\Models\Report;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ClaimController extends Controller
 {
@@ -58,7 +59,7 @@ class ClaimController extends Controller
         return view('claims.mine', compact('claims'));
     }
 
-        public function approve(Claim $claim)
+            public function approve(Claim $claim)
     {
         $report = $claim->report;
 
@@ -68,14 +69,16 @@ class ClaimController extends Controller
             return back()->with('error', 'Klaim ini sudah diproses.');
         }
 
-        $claim->update(['status' => 'approved']);
+        DB::transaction(function () use ($claim, $report) {
+            $claim->update(['status' => 'approved']);
 
-        $report->update(['status' => 'completed']);
+            $report->update(['status' => 'completed']);
 
-        Claim::where('report_id', $report->id)
-            ->where('id', '!=', $claim->id)
-            ->where('status', 'pending')
-            ->update(['status' => 'rejected']);
+            Claim::where('report_id', $report->id)
+                ->where('id', '!=', $claim->id)
+                ->where('status', 'pending')
+                ->update(['status' => 'rejected']);
+        });
 
         return back()->with('success', 'Klaim disetujui dan status laporan diubah menjadi selesai.');
     }
