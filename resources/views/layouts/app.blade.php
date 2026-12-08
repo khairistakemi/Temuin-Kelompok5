@@ -103,7 +103,6 @@
                     </div>
                 @else
                     <a class="nav-link" href="{{ url('/login') }}">Login</a>
-                    <a class="btn btn-warning btn-sm text-dark px-3" href="{{ url('/register') }}">Daftar</a>
                 @endauth
             </div>
         </div>
