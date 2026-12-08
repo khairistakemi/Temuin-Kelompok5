@@ -13,13 +13,8 @@ use Illuminate\View\View;
 class DashboardController extends Controller
 {
     use AuthorizesRequests;
-
-    /**
-     * Display the authenticated user's dashboard with statistics, report history, and incoming claims.
-     */
     public function index(): View
     {
-        /** @var User $user */
         $user = auth()->user();
 
         $totalReports = $user->reports()->count();
@@ -50,10 +45,6 @@ class DashboardController extends Controller
             'incomingClaims',
         ));
     }
-
-    /**
-     * Mark an active report owned by the authenticated user as completed.
-     */
     public function complete(Report $report): RedirectResponse
     {
         $this->authorize('update', $report);
