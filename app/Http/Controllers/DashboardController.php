@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Claim;
 use App\Models\Report;
+use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -17,6 +18,7 @@ class DashboardController extends Controller
      */
     public function index(): View
     {
+        /** @var User $user */
         $user = auth()->user();
 
         $totalReports = $user->reports()->count();
