@@ -7,6 +7,8 @@ use App\Models\Claim;
 use App\Models\Report;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -76,6 +78,24 @@ class DatabaseSeeder extends Seeder
         $pakaian = Category::where('name', 'Pakaian')->first()->id;
         $lainnya = Category::where('name', 'Lainnya')->first()->id;
 
+        $sampleImages = [
+            $elektronik => 'elektronik.jpg',
+            $dompet     => 'dompet.jpg',
+            $kunci      => 'kunci.jpg',
+            $dokumen    => 'dokumen.jpg',
+            $pakaian    => 'pakaian.jpg',
+            $lainnya    => 'lainnya.jpg',
+        ];
+
+        Storage::disk('public')->makeDirectory('reports');
+        foreach ($sampleImages as $filename) {
+            $source = database_path('seeders/images/' . $filename);
+            $dest = storage_path('app/public/reports/' . $filename);
+            if (File::exists($source) && ! File::exists($dest)) {
+                File::copy($source, $dest);
+            }
+        }
+
         $data = [
             [$elektronik, 'lost', 'Earphone hilang', 'Earphone putih dalam case kecil dengan stiker bintang.', 'Ruang kelas 301', 'active'],
             [$dompet, 'found', 'Dompet hitam ditemukan', 'Dompet kulit hitam, isi kartu dan uang tunai.', 'Selasar gedung A', 'active'],
@@ -133,6 +153,7 @@ class DatabaseSeeder extends Seeder
                     'description' => $description,
                     'location' => $location,
                     'date' => now()->subDays($index % 15)->toDateString(),
+                    'image' => isset($sampleImages[$categoryId]) ? 'reports/' . $sampleImages[$categoryId] : null,
                     'status' => $status,
                 ]
             );
