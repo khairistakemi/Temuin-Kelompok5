@@ -63,6 +63,17 @@
     </div>
 </div>
 
+<div class="mb-3">
+    <label for="estimated_value" class="form-label">Nilai Taksiran (Rp)</label>
+    <input type="text" name="estimated_value" id="estimated_value"
+           class="form-control @error('estimated_value') is-invalid @enderror"
+           placeholder="Contoh: 50000"
+           value="{{ old('estimated_value', $report->estimated_value ?? '') }}">
+    @error('estimated_value')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
+
 <div class="mb-4">
     <label for="image" class="form-label">Foto Barang (Opsional, Maks. 2MB)</label>
     @if (!empty($report->image))

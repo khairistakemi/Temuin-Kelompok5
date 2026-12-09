@@ -153,6 +153,7 @@ class DatabaseSeeder extends Seeder
                     'description' => $description,
                     'location' => $location,
                     'date' => now()->subDays($index % 15)->toDateString(),
+		    'estimated_value' => (($index % 10) + 1) * 25000,
                     'image' => isset($sampleImages[$categoryId]) ? 'reports/' . $sampleImages[$categoryId] : null,
                     'status' => $status,
                 ]

@@ -22,6 +22,7 @@ class UpdateReportRequest extends FormRequest
             'description' => ['required', 'string'],
             'location' => ['required', 'string', 'max:255'],
             'date' => ['required', 'date'],
+	    'estimated_value' => ['nullable', 'numeric', 'min:0'],
             'image' => ['nullable', 'image', 'max:2048'],
         ];
     }

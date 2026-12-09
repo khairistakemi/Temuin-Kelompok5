@@ -24,7 +24,7 @@ class Report extends Model
 
     protected $fillable = [
         'user_id', 'category_id', 'type', 'title', 'description',
-        'location', 'date', 'image', 'status',
+        'location', 'date', 'estimated_value', 'image', 'status',
     ];
 
     protected function casts(): array
