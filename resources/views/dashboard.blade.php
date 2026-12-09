@@ -12,13 +12,15 @@
 </div>
 
 {{-- Ringkasan Statistik --}}
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-3">
     <div class="col-12 col-sm-6 col-lg-3">
         <div class="card card-modern border border-dark-subtle shadow-sm h-100">
             <div class="card-body">
                 <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Total Laporan</p>
                 <h3 class="fw-bold mb-1">{{ $totalReports }}</h3>
-                <p class="text-muted small mb-0">Semua laporan Anda</p>
+                <p class="text-muted small mb-0">
+                    Hilang: {{ $lostReports }} &middot; Ditemukan: {{ $foundReports }}
+                </p>
             </div>
         </div>
     </div>
@@ -46,6 +48,40 @@
             <div class="card-body">
                 <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Klaim Masuk</p>
                 <h3 class="fw-bold mb-1">{{ $incomingClaimsCount }}</h3>
+                <p class="text-muted small mb-0">Menunggu ditinjau</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- Ringkasan Estimasi Nilai Barang (Avg, Min, Max) --}}
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Rata-rata Estimasi Nilai</p>
+                <h4 class="fw-bold mb-1">Rp {{ number_format($avgEstimatedValue, 0, ',', '.') }}</h4>
+                <p class="text-muted small mb-0">Rata-rata nilai barang (avg)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Estimasi Nilai Terendah</p>
+                <h4 class="fw-bold mb-1">Rp {{ number_format($minEstimatedValue, 0, ',', '.') }}</h4>
+                <p class="text-muted small mb-0">Nilai paling rendah (min)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+        <div class="card card-modern border border-dark-subtle shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted small fw-semibold pb-2 mb-2 border-bottom border-secondary-subtle">Estimasi Nilai Tertinggi</p>
+                <h4 class="fw-bold mb-1">Rp {{ number_format($maxEstimatedValue, 0, ',', '.') }}</h4>
+                <p class="text-muted small mb-0">Nilai paling tinggi (max)</p>
             </div>
         </div>
     </div>

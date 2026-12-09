@@ -13,15 +13,36 @@ use Illuminate\View\View;
 class DashboardController extends Controller
 {
     use AuthorizesRequests;
+
     public function index(): View
     {
         $user = auth()->user();
 
         $totalReports = $user->reports()->count();
+        $lostReports = $user->reports()
+            ->where('type', Report::TYPE_LOST)
+            ->count();
+        $foundReports = $user->reports()
+            ->where('type', Report::TYPE_FOUND)
+            ->count();
         $activeReports = $user->reports()->active()->count();
         $completedReports = $user->reports()
             ->where('status', Report::STATUS_COMPLETED)
             ->count();
+
+        $hasEstimatedValue = $user->reports()
+            ->whereNotNull('estimated_value')
+            ->exists();
+
+        if ($hasEstimatedValue) {
+            $avgEstimatedValue = $user->reports()->avg('estimated_value');
+            $minEstimatedValue = $user->reports()->min('estimated_value');
+            $maxEstimatedValue = $user->reports()->max('estimated_value');
+        } else {
+            $avgEstimatedValue = 0;
+            $minEstimatedValue = 0;
+            $maxEstimatedValue = 0;
+        }
 
         $reports = $user->reports()
             ->with('category')
@@ -38,13 +59,19 @@ class DashboardController extends Controller
 
         return view('dashboard', compact(
             'totalReports',
+            'lostReports',
+            'foundReports',
             'activeReports',
             'completedReports',
+            'avgEstimatedValue',
+            'minEstimatedValue',
+            'maxEstimatedValue',
             'incomingClaimsCount',
             'reports',
             'incomingClaims',
         ));
     }
+
     public function complete(Report $report): RedirectResponse
     {
         $this->authorize('update', $report);
